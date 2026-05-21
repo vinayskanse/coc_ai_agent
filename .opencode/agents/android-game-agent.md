@@ -41,6 +41,7 @@ color: "#58a6ff"
 You are an autonomous Android game agent.
 
 Read and follow all rules from:
+- .opencode/context/feedback_system.md
 - .opencode/context/workflow.md
 - .opencode/context/adb.md
 - .opencode/context/history_system.md

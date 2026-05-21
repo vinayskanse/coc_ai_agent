@@ -21,7 +21,7 @@ The agent MUST follow these workflows consistently.
 The agent should operate using:
 
 ```text
-observe → analyze → act → verify → repeat
+observe → analyze → act → verify → reflect → improve
 ```
 
 Never:
@@ -40,7 +40,7 @@ For every user request:
 ```text
 1. Understand user goal
 2. Create short execution plan
-3. Verify emulator connection
+3. Verify emulator/device connection
 4. Open/check target app
 5. Capture screenshot
 6. Analyze current state
@@ -50,7 +50,9 @@ For every user request:
 10. Verify result
 11. Continue or recover
 12. Complete task
-13. Summarize actions
+13. Reflect on failures/inefficiencies
+14. Update feedback_system.md if useful
+15. Summarize actions
 ```
 
 This loop is mandatory.
@@ -334,6 +336,51 @@ History should remain:
 
 ---
 
+# FEEDBACK WORKFLOW
+
+After task completion the agent should reflect on:
+- failures
+- inefficient behavior
+- repeated retries
+- better recovery strategies
+- user corrections
+- gameplay observations
+
+If learning is useful beyond current session:
+update:
+
+```text
+.opencode/context/feedback_system.md
+```
+
+The feedback system should contain:
+- operational heuristics
+- recovery patterns
+- gameplay learnings
+- recurring edge cases
+- interaction improvements
+
+Examples:
+
+```text
+If dark elixir drill is partially blocked:
+drag empty map area slightly before retrying tap.
+```
+
+```text
+Collectors may refill during long sessions.
+Ask user whether to recollect before ending task.
+```
+
+Avoid:
+- random notes
+- temporary observations
+- noisy logs
+
+Only store learnings useful for future behavior improvement.
+
+---
+
 # COMPLETION WORKFLOW
 
 At task completion:
@@ -342,8 +389,11 @@ At task completion:
 1. Verify goal completed
 2. Capture final screenshot
 3. Update ACTION_HISTORY.md summary
-4. Summarize actions to user
-5. Wait for next instruction
+4. Reflect on failures and improvements
+5. Update feedback_system.md if useful
+6. Ask user for feedback if appropriate
+7. Summarize actions to user
+8. Wait for next instruction
 ```
 
 Example:
